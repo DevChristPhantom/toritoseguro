@@ -30,7 +30,7 @@ const ruedas = [];
 const cargador = new GLTFLoader();
 const draco = new DRACOLoader().setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
 cargador.setDRACOLoader(draco);
-const gltf = await cargador.loadAsync(new URL("./torito.glb", import.meta.url).href + "?v=8");
+const gltf = await cargador.loadAsync(new URL("./torito.glb", import.meta.url).href + "?v=10");
 gltf.scene.scale.setScalar(1.75);
 gltf.scene.traverse(o => {
   if (o.isMesh) o.castShadow = o.receiveShadow = true;
@@ -65,20 +65,24 @@ const rebote = new THREE.Group();
 torito.position.set(0, 0, 0);
 rebote.add(torito); giro.add(rebote); scene.add(giro);
 
-const suelo = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.22 }));
+const suelo = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.34 }));
 suelo.rotation.x = -Math.PI / 2;
 suelo.receiveShadow = true;
 scene.add(suelo);
 
-// aro dorado en el suelo
-const oro = new THREE.MeshBasicMaterial({ color: 0xffe27a, transparent: true, opacity: 0.95, toneMapped: false });
-const halo = new THREE.MeshBasicMaterial({ color: 0xffc400, transparent: true, opacity: 0.28, depthWrite: false, toneMapped: false });
-for (const [dentro, fuera, mat, y] of [[2.55, 2.62, oro, 0.02], [2.38, 2.8, halo, 0.012], [2.95, 2.97, oro, 0.018]]) {
-  const aro = new THREE.Mesh(new THREE.RingGeometry(dentro, fuera, 96), mat);
-  aro.rotation.x = -Math.PI / 2;
-  aro.position.y = y;
-  scene.add(aro);
+// sombra de contacto suave bajo el torito (en lugar del aro dorado)
+const lienzoSombra = Object.assign(document.createElement("canvas"), { width: 256, height: 256 });
+{
+  const g = lienzoSombra.getContext("2d");
+  const grad = g.createRadialGradient(128, 128, 10, 128, 128, 128);
+  grad.addColorStop(0, "rgba(20,8,0,.62)"); grad.addColorStop(0.55, "rgba(20,8,0,.30)"); grad.addColorStop(1, "rgba(20,8,0,0)");
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
 }
+const mancha = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 3.4),
+  new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(lienzoSombra), transparent: true, depthWrite: false, toneMapped: false }));
+mancha.rotation.x = -Math.PI / 2;
+mancha.position.y = 0.012;
+giro.add(mancha);
 
 const BASE = -0.82;
 let girado = BASE, destino = BASE, arrastrando = false, xPrevio = 0, recorrido = 0, bocina = -9, visible = true, inicio = 0;
@@ -96,7 +100,7 @@ function medir() {
   if (lado) camera.setViewOffset(w, h, w * lado, 0, w, h);
   else camera.clearViewOffset();
   const mira = lado ? 2.15 : 1.65;
-  camera.position.set(0, mira + 0.1 + d * 0.2, d);
+  camera.position.set(0, mira + 0.1 + d * 0.40, d);
   camera.lookAt(0, mira, 0);
   camera.updateProjectionMatrix();
 }
