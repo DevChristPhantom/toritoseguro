@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ToritoSeguro · Viaja sabiendo quién maneja</title>
-<meta name="description" content="Encuesta anónima de 4 minutos sobre la seguridad en el mototaxi en Juliaca.">
-<meta property="og:title" content="ToritoSeguro: viaja sabiendo quién maneja">
+<title>ToritoSeguro · Pide tu torito y no pierdas tus cosas</title>
+<meta name="description" content="Encuesta anónima de 5 minutos sobre pedir mototaxi, el precio y las cosas olvidadas en Juliaca.">
+<meta property="og:title" content="ToritoSeguro: pide tu torito y no pierdas tus cosas">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://devchristphantom.github.io/toritoseguro/">
 <meta property="og:image" content="https://devchristphantom.github.io/toritoseguro/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:description" content="Encuesta anónima de 4 minutos para quienes usan mototaxi en Juliaca.">
+<meta property="og:description" content="Encuesta anónima de 5 minutos para quienes usan mototaxi en Juliaca.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -79,6 +79,21 @@ a:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
 .ficha ul{list-style:none;text-align:left;font-size:.8rem;font-weight:800}
 .ficha li{display:flex;align-items:center;gap:7px;padding:5px 0;border-top:1px solid #eee3c2}
 .ficha li svg{width:18px;height:18px;color:#0b7a41;flex:none}
+.viaje{text-align:left;padding:12px 10px}
+.ruta{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;line-height:1.2}
+.ruta span{flex:1;min-width:0}.ruta span:last-child{text-align:right}
+.ruta i{flex:none;width:22px;height:2px;background:var(--fucsia);position:relative}
+.ruta i::after{content:"";position:absolute;right:-1px;top:-3px;width:7px;height:7px;border:solid var(--fucsia);border-width:2px 2px 0 0;rotate:45deg}
+.rotulo{margin-top:10px;font-size:.7rem;font-weight:800;color:#5b4f33}
+.oferta{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 8px;padding:7px 10px;border-radius:12px;background:#fff3c4}
+.oferta b{white-space:nowrap;font-family:var(--titulo);font-weight:400;font-size:1.5rem;line-height:1}
+.oferta small{font-size:.68rem;font-weight:800;color:#5b4f33}
+.cerca{list-style:none}
+.cerca li{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-top:1px solid #eee3c2;font-size:.68rem;font-weight:700;line-height:1.25}
+.cerca b{display:block;font-family:var(--titulo);font-weight:400;font-size:.95rem}
+.cerca em{font-style:normal;font-weight:800;padding:5px 9px;border-radius:99px;background:var(--turq);color:#fff;font-size:.78rem}
+.olvido{display:flex;align-items:center;gap:6px;margin-top:6px;padding:7px 8px;border-radius:10px;background:#e7f6f8;color:#075a63;font-size:.68rem;font-weight:800;line-height:1.2}
+.olvido svg{width:18px;height:18px;flex:none}
 .tel figcaption{margin-top:10px;text-align:center;font-size:.8rem;font-weight:700;color:#ffe3e6}
 
 .pista{display:none;position:relative;height:8px;margin:34px max(16px,calc(50% - 300px)) 0;border-radius:99px;background:#eadfbd}
@@ -188,11 +203,11 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
     <g fill="#e9dfc9"><circle cx="30" cy="64" r="5"/><circle cx="100" cy="66" r="4"/></g></symbol></svg>
 <nav class="barra" aria-label="Principal">
 <a class="marca" href="#"><i><svg viewBox="0 0 126 82" aria-hidden="true"><use href="#mini"/></svg></i><div>Torito<span>Seguro</span></div></a>
-<div class="menu"><a href="#como">¿Cómo funciona?</a><a href="#beneficios">Beneficios</a><a href="#conductores">Conductores</a><a href="#nosotros">Nosotros</a></div>
+<div class="menu"><a href="#como">¿Cómo funciona?</a><a href="#diferente">Lo diferente</a><a href="#conductores">Conductores</a><a href="#nosotros">Nosotros</a></div>
 <a class="opinar" href="#encuesta">Dar mi opinión</a>
 </nav>
 <header class="portada">
-<h1>Sube a tu torito sabiendo <em>quién maneja.</em><svg viewBox="0 0 200 14" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M4 10Q90 2 196 7"/></svg></h1>
+<h1>Pide tu torito, negocia el precio y <em>no pierdas tus cosas.</em><svg viewBox="0 0 200 14" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M4 10Q90 2 196 7"/></svg></h1>
 <div class="escenario">
 <picture><source srcset="plaza.webp" type="image/webp"><img class="fondo" src="plaza.jpg" alt="" width="1600" height="900" decoding="async" fetchpriority="high"></picture>
 <div class="velo" aria-hidden="true"></div>
@@ -208,27 +223,31 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
 <span id="pip" aria-hidden="true">¡pip pip!</span>
 </div>
 <div class="texto">
-<p>ToritoSeguro es un proyecto que nace en Juliaca para que verifiques al conductor desde tu celular. Lo estamos diseñando con quienes viajan.</p>
+<p>ToritoSeguro es un proyecto que nace en Juliaca: una app para pedir mototaxi, ofrecer tu precio y, si olvidas algo, ubicar al conductor. La estamos diseñando con quienes viajan.</p>
 <div class="acciones">
-<a class="principal" href="#encuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h1"/></svg>Dar mi opinión (4 min)</a>
+<a class="principal" href="#encuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h1"/></svg>Dar mi opinión (5 min)</a>
 <a class="segundo" href="#como"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM10 8.5l6 3.5-6 3.5Z"/></svg>Ver cómo funciona</a>
 </div>
 <ul class="confianza">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6ZM8.5 12l2.5 2.5 4.5-5"/></svg>Conductor verificado</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>Más seguridad en tus viajes</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 6.5M17.5 14.5c2.5.7 4 2.7 4 5.5"/></svg>Pensado con los pasajeros</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8ZM7.500 8.500h.01"/></svg>Ofrece tu precio</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 7.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Z"/></svg>Ubica a tu conductor</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6ZM9 8V6a3 3 0 0 1 6 0v2"/></svg>Recupera lo que olvidas</li>
 </ul>
 </div>
 <figure class="tel">
 <div class="aparato"><div class="pantalla">
 <div class="marca"><div>Torito<span>Seguro</span></div></div>
-<div class="ficha">
-<svg class="foto" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#cfe4f7"/><circle cx="40" cy="33" r="15" fill="#6c7f99"/><path d="M14 71q4-22 26-22t26 22a40 40 0 0 1-52 0Z" fill="#0f62a8"/></svg>
-<b>Conductor<span>verificado</span></b>
-<div class="estrellas" role="img" aria-label="Calificación de pasajeros"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.500 4.200 1.100 6.100-5.400-3-5.400 3 1.100-6.100-4.500-4.200 6.100-.8Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.500 4.200 1.100 6.100-5.400-3-5.400 3 1.100-6.100-4.500-4.200 6.100-.8Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.500 4.200 1.100 6.100-5.400-3-5.400 3 1.100-6.100-4.500-4.200 6.100-.8Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.500 4.200 1.100 6.100-5.400-3-5.400 3 1.100-6.100-4.500-4.200 6.100-.8Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.500 4.200 1.100 6.100-5.400-3-5.400 3 1.100-6.100-4.500-4.200 6.100-.8Z"/></svg></div>
-<ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6ZM8.5 12l2.5 2.5 4.5-5"/></svg>Identidad validada</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6ZM8.5 12l2.5 2.5 4.5-5"/></svg>Vehículo registrado</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6ZM8.5 12l2.5 2.5 4.5-5"/></svg>Calificado por pasajeros</li></ul>
+<div class="ficha viaje">
+<p class="ruta"><span>Plaza</span><i aria-hidden="true"></i><span>Terminal</span></p>
+<p class="rotulo">Tu oferta</p>
+<div class="oferta"><b>S/ 3.00</b><small>ref. S/ 3.50</small></div>
+<ul class="cerca">
+<li><div><b>T-0412</b>Verificado · 4 min</div><em>S/ 3.50</em></li>
+<li><div><b>T-0187</b>Verificado · 6 min</div><em>S/ 3.00</em></li>
+</ul>
+<p class="olvido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6ZM9 8V6a3 3 0 0 1 6 0v2"/></svg>Si olvidas algo, avisa a tu conductor</p>
 </div></div></div>
-<figcaption>Ejemplo de la pantalla que estamos diseñando</figcaption>
+<figcaption>Ejemplo de la pantalla que estamos diseñando (los precios son inventados)</figcaption>
 </figure>
 </header>
 <div class="pista" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin="0" aria-valuemax="100"><i></i><b><svg viewBox="0 0 126 82" aria-hidden="true"><use href="#mini"/></svg></b></div>
@@ -236,26 +255,28 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
 <div class="tarjeta">
 <h2>¿Cómo funciona?<svg viewBox="0 0 200 14" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M4 10Q90 2 196 7"/></svg></h2>
 <ol class="pasos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h1"/></svg><div><b>Escanea el QR</b>El que va en el parabrisas, con tu cámara.</div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM3 21c0-4 3-7 7-7 1.500 0 2.800.4 3.900 1.100M14 18l2.500 2.500L21 16"/></svg><div><b>Verifica</b>La foto del conductor, la placa y su autorización.</div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.500 4.200 1.100 6.100-5.400-3-5.400 3 1.100-6.100-4.500-4.200 6.100-.8Z"/></svg><div><b>Revisa</b>La calificación que dejaron otros pasajeros.</div></li>
-<li><svg viewBox="0 0 126 82" aria-hidden="true"><use href="#mini"/></svg><div><b>Viaja seguro</b>Y comparte tu viaje por WhatsApp.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 7.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Z"/></svg><div><b>Pide</b>Marca de dónde a dónde y mira los toritos cerca.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8ZM7.500 8.500h.01"/></svg><div><b>Ofrece tu precio</b>Ves un precio de referencia y los conductores aceptan o contraofertan.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6ZM8.500 12l2.500 2.500 4.500-5"/></svg><div><b>Viaja con tu conductor</b>Ves su foto, la placa y el número del torito, y compartes el viaje.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6ZM9 8V6a3 3 0 0 1 6 0v2"/></svg><div><b>Recupera lo que olvides</b>Con un toque le avisas y coordinan la entrega.</div></li>
 </ol>
 </div>
 <p class="nota">Todavía no está en funcionamiento. Primero queremos saber si te serviría.</p>
 </section>
 <main id="encuesta"><div class="caja" id="app"></div></main>
-<section class="bloque beneficios" id="beneficios"><div>
-<h2>Lo que ganas al viajar</h2>
+<section class="bloque beneficios" id="diferente"><div>
+<h2>¿Olvidaste algo en el torito? Lo ubicamos.</h2>
+<p>Hoy, si dejas el celular o la mochila, no sabes quién te llevó ni cómo encontrarlo. Aquí cada viaje deja rastro, y recuperar lo tuyo es parte del servicio.</p>
 <ul>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM3 21c0-4 3-7 7-7 1.500 0 2.800.4 3.900 1.100M14 18l2.500 2.500L21 16"/></svg><div><b>Sabes quién maneja</b>Antes de subir, comparas la cara y la placa con las registradas.</div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/></svg><div><b>Alguien sabe dónde vas</b>Envías los datos del torito a un familiar, sobre todo de noche.</div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.500 20h19ZM12 10v4M12 17v.5"/></svg><div><b>Puedes avisar</b>Si algo sale mal, reportas el viaje con los datos ya anotados.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 7.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Z"/></svg><div><b>Cada viaje queda registrado</b>Con el número del torito, la placa y la ruta, para que siempre sepas quién te llevó.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/></svg><div><b>Avisas con un toque</b>Desde el mismo viaje le escribes al conductor por WhatsApp, sin buscar su número.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6ZM9 8V6a3 3 0 0 1 6 0v2"/></svg><div><b>Coordinan la entrega</b>Se encuentran en un paradero conocido y recuperas lo tuyo.</div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6ZM8.500 12l2.500 2.500 4.500-5"/></svg><div><b>Y viajas sabiendo quién maneja</b>Foto, placa y calificaciones visibles antes de subir.</div></li>
 </ul>
 </div></section>
 <section class="bloque conductores" id="conductores"><div>
 <h2>¿Manejas un torito?</h2>
-<p>La idea también es para ti: un conductor formal podría demostrarlo en segundos y distinguirse de quien usa un código copiado. Todavía no abrimos el registro de conductores.</p>
+<p>La idea también es para ti: recibir pedidos cerca, proponer tu precio y ganar confianza con calificaciones y objetos devueltos. Todavía no abrimos el registro de conductores.</p>
 </div></section>
 <section class="bloque nosotros" id="nosotros"><div>
 <h2>Quién está detrás</h2>
@@ -268,8 +289,8 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
 // Pega aquí la URL de tu Apps Script (termina en /exec). Vacío = modo de prueba, no guarda nada.
 const URL_RECEPTOR = "https://script.google.com/macros/s/AKfycbzojmDIDf1Y826NT0XYB6Vnt4lhciJ8lpFGYEfBGpNQXHQd0SZXwj7ykTUJojIAz-ngQg/exec";
 
-const A="Sobre ti", B="Tu seguridad (últimos 12 meses)", C="El código QR", D="Una idea para viajar mejor";
-const IDEA="Imagina que escaneas el código y tu celular muestra la foto del conductor, la placa y si está autorizado hoy, sin instalar nada.";
+const A="Sobre ti", B="Tu seguridad (últimos 12 meses)", C="Pedir tu torito", D="Cosas olvidadas", E="Una idea para viajar mejor";
+const IDEA="Imagina una app donde marcas tu ruta, ves un precio de referencia, ofreces el tuyo y un conductor verificado lo acepta.";
 const P=[
  {id:"edad",s:A,t:"¿Qué edad tienes?",o:["18 a 24","25 a 34","35 a 49","50 o más"]},
  {id:"sexo",s:A,t:"Sexo",o:["Mujer","Hombre","Prefiero no decir"]},
@@ -279,16 +300,19 @@ const P=[
  {id:"seguro_noche",s:B,t:"¿Y de noche?",escala:["Nada","Muy seguro"]},
  {id:"incidentes",s:B,t:"¿Te ha pasado algo de esto en un mototaxi?",ayuda:"Puedes marcar varios.",varias:true,sola:"Ninguno",o:["Robo o intento de robo","Cobro excesivo","Desvío de ruta sin permiso","Maltrato o acoso","Accidente","Olvidé algo y no lo recuperé","Ninguno"]},
  {id:"denuncio",s:B,t:"Si te pasó algo, ¿lo denunciaste o reportaste?",o:["Sí","No","No me pasó nada"]},
- {id:"sabe_qr",s:C,t:"¿Sabías que los mototaxis autorizados llevan un código QR en el parabrisas?",o:["Sí","No"]},
- {id:"mira_qr",s:C,t:"Antes de subir, ¿te fijas si el mototaxi tiene el código?",o:["Siempre","A veces","Nunca"]},
- {id:"escaneo",s:C,t:"¿Alguna vez has escaneado ese código?",o:["Sí","No"]},
- {id:"por_que_no",s:C,t:"¿Por qué no lo has escaneado?",ayuda:"Puedes marcar varios.",varias:true,otro:true,si:r=>r.escaneo==="No",o:["No sabía para qué sirve","No tengo tiempo","No tengo datos o celular con cámara","No confío en que sirva"]},
- {id:"reconoce_falso",s:C,t:"¿Crees que podrías reconocer un código falso o copiado?",o:["Sí","No","No sé"]},
- {id:"sabe_clonados",s:C,t:"¿Habías escuchado que algunos mototaxis usan códigos clonados?",o:["Sí","No"]},
- {id:"escanearia",s:D,t:"¿Escanearías el código antes de subir?",ayuda:IDEA,escala:["Nunca","Siempre"]},
- {id:"funcion",s:D,t:"¿Qué función te serviría más?",ayuda:"Elige hasta 2.",varias:true,max:2,o:["Ver foto del conductor y placa","Compartir mi viaje con un familiar","Reportar un problema","Botón de emergencia","Calificar al conductor"]},
- {id:"preferiria",s:D,t:"¿Preferirías un mototaxi con esta verificación, aunque tengas que esperar un poco?",o:["Sí","No","Depende"]},
- {id:"comentario",s:D,t:"¿Qué te haría sentirte más seguro en el mototaxi?",ayuda:"Opcional. No escribas nombres, placas ni teléfonos.",libre:true}
+ {id:"como_pide",s:C,t:"¿Cómo consigues normalmente un torito?",o:["Lo paro en la calle","Voy a un paradero","Llamo o escribo a un conductor conocido","Otra forma"]},
+ {id:"espera",s:C,t:"¿Cuánto esperas, normalmente, hasta conseguir uno?",o:["Menos de 5 minutos","De 5 a 10 minutos","Más de 10 minutos","Depende mucho de la hora"]},
+ {id:"regatea",s:C,t:"¿Regateas el precio antes de subir?",o:["Siempre","A veces","Nunca"]},
+ {id:"cobro_justo",s:C,t:"¿Sabes cuánto debería costar tu trayecto?",o:["Sí, casi siempre","Más o menos","No, depende de lo que me digan"]},
+ {id:"escanearia",s:C,t:"¿Usarías una app para pedir un torito y ofrecer tu precio?",ayuda:IDEA,escala:["Nunca","Seguro"]},
+ {id:"app_barrera",s:C,t:"¿Qué te frenaría de usarla?",ayuda:"Puedes marcar varios.",varias:true,sola:"Nada",otro:true,o:["No tengo datos o saldo","No confío en las apps","Prefiero hablar con el conductor","Me incomoda que registren mi viaje","Nada"]},
+ {id:"olvido_frec",s:D,t:"¿Alguna vez olvidaste algo en un mototaxi?",o:["Sí, y lo recuperé","Sí, y no lo recuperé","No"]},
+ {id:"olvido_que",s:D,t:"¿Qué olvidaste?",ayuda:"Puedes marcar varios.",varias:true,otro:true,si:r=>r.olvido_frec&&r.olvido_frec!=="No",o:["Celular","Billetera o dinero","Mochila o bolsa","Documentos","Compras","Llaves"]},
+ {id:"sabia_ubicar",s:D,t:"Cuando pasó, ¿pudiste saber quién era el conductor?",si:r=>r.olvido_frec&&r.olvido_frec!=="No",o:["Sí","Más o menos","No"]},
+ {id:"funcion",s:E,t:"¿Qué función te serviría más?",ayuda:"Elige hasta 2.",varias:true,max:2,o:["Ver un precio de referencia y ofrecer el mío","Avisar al conductor si olvido algo","Ver foto del conductor y placa","Compartir mi viaje con un familiar","Botón de emergencia"]},
+ {id:"gps",s:E,t:"¿Te parece bien que el viaje quede registrado con su ruta, solo para tu seguridad y para recuperar objetos?",o:["Sí","Sí, si sé quién puede verlo","No"]},
+ {id:"preferiria",s:E,t:"¿Preferirías un torito con conductor verificado, aunque cueste un poco más?",o:["Sí","No","Depende"]},
+ {id:"comentario",s:E,t:"¿Qué te haría usar una app así, o dejar de usarla?",ayuda:"Opcional. No escribas nombres, placas ni teléfonos.",libre:true}
 ];
 
 const app=document.getElementById("app"), barra=document.querySelector(".pista"), mini=barra.querySelector("b"), R={};
@@ -312,9 +336,9 @@ function inicio(){
   const miel=el("input",{className:"trampa",tabIndex:-1,autocomplete:"off",name:"web",oninput:e=>trampa=e.target.value});
   miel.setAttribute("aria-hidden","true");
   pantalla(
-    el("h2",{className:"titular",textContent:"¿Viajas seguro en torito?"}),
-    el("p",{className:"entrada",textContent:"Cuéntanos cómo te va en el mototaxi en Juliaca. Son 4 minutos y es anónima."}),
-    el("p",{className:"letra",textContent:"Soy Christian Atamari, egresado de Ingeniería de Software y Sistemas de la UNAJ, y estoy creando ToritoSeguro. Tus respuestas sirven para un estudio sobre la seguridad en este transporte y para diseñar el proyecto. No pido nombre, DNI ni teléfono. Participar es voluntario, puedes salir cuando quieras y los resultados se publican solo en conjunto."}),
+    el("h2",{className:"titular",textContent:"Cuéntanos cómo viajas en torito"}),
+    el("p",{className:"entrada",textContent:"Cómo pides, cuánto pagas y qué haces si olvidas algo. Son 5 minutos y es anónima."}),
+    el("p",{className:"letra",textContent:"Soy Christian Atamari, egresado de Ingeniería de Software y Sistemas de la UNAJ, y estoy creando ToritoSeguro. Tus respuestas sirven para un estudio sobre la seguridad, el precio y las cosas olvidadas en este transporte, y para diseñar el proyecto. No pido nombre, DNI ni teléfono. Participar es voluntario, puedes salir cuando quieras y los resultados se publican solo en conjunto."}),
     el("label",{className:"op"},check,"Tengo 18 años o más, usé mototaxi en Juliaca en los últimos 3 meses y acepto participar."),
     miel,
     el("div",{className:"botones"},empezar));
@@ -373,7 +397,7 @@ function pregunta(){
 
 async function enviar(boton){
   // descarta respuestas de preguntas que ya no aplican
-  if(R.escaneo!=="No"){delete R.por_que_no;delete R.por_que_no_otro}
+  if(R.olvido_frec==="No"){delete R.olvido_que;delete R.olvido_que_otro;delete R.sabia_ubicar}
   if(!URL_RECEPTOR) return fin("Modo de prueba","La encuesta funciona, pero todavía no está conectada: no se guardó ninguna respuesta.");
   boton.disabled=true;boton.textContent="Enviando…";
   app.querySelector(".error")?.remove();
@@ -384,7 +408,7 @@ async function enviar(boton){
       if(!j.ok) throw new Error(j.error);
       try{localStorage.setItem(YA,"1")}catch{}
     }
-    fin("¡Gracias por responder!","Tu respuesta ayuda a viajar más seguro en Juliaca. Comparte la encuesta con quien use mototaxi.");
+    fin("¡Gracias por responder!","Tu respuesta ayuda a diseñar una forma más segura y más justa de viajar en Juliaca. Comparte la encuesta con quien use mototaxi.");
   }catch{
     boton.disabled=false;boton.textContent="Reintentar";
     app.append(el("div",{className:"error",role:"alert",textContent:"No se pudo enviar. Revisa tu internet y vuelve a intentar."}));
