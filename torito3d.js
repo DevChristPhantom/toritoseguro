@@ -30,7 +30,7 @@ const ruedas = [];
 const cargador = new GLTFLoader();
 const draco = new DRACOLoader().setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
 cargador.setDRACOLoader(draco);
-const gltf = await cargador.loadAsync(new URL("./torito.glb", import.meta.url).href + "?v=6");
+const gltf = await cargador.loadAsync(new URL("./torito.glb", import.meta.url).href + "?v=8");
 gltf.scene.scale.setScalar(1.75);
 gltf.scene.traverse(o => {
   if (o.isMesh) o.castShadow = o.receiveShadow = true;
