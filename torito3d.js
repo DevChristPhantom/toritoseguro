@@ -1,6 +1,7 @@
 // Torito 3D de diseño propio, modelado en Blender (../modelo/torito.py -> torito.glb).
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DecalGeometry } from "three/addons/geometries/DecalGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const escena = document.getElementById("escena");
@@ -33,6 +34,28 @@ gltf.scene.traverse(o => {
 });
 torito.add(gltf.scene);
 
+// rótulo en la puerta, proyectado sobre la carrocería
+async function rotular() {
+  await document.fonts.load('96px "Lilita One"').catch(() => {});
+  const lienzo = Object.assign(document.createElement("canvas"), { width: 768, height: 192 });
+  const c = lienzo.getContext("2d");
+  c.font = 'italic 112px "Lilita One", sans-serif';
+  c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillStyle = "#fff"; c.fillText("Torito", 244, 100);
+  c.fillStyle = "#ffd100"; c.fillText("Seguro", 534, 100);
+  const mapa = new THREE.CanvasTexture(lienzo);
+  mapa.colorSpace = THREE.SRGBColorSpace;
+  gltf.scene.updateMatrixWorld(true);
+  const centro = new THREE.Vector3(0.37, 0.62, 0).multiplyScalar(1.75);
+  const [toque] = new THREE.Raycaster(centro.clone().setZ(6), new THREE.Vector3(0, 0, -1)).intersectObject(gltf.scene, true);
+  if (!toque) return;
+  const calco = new THREE.Mesh(
+    new DecalGeometry(toque.object, toque.point, new THREE.Euler(), new THREE.Vector3(1.2, 0.3, 0.3)),
+    new THREE.MeshStandardMaterial({ map: mapa, transparent: true, roughness: 0.35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+  torito.add(calco);
+}
+if (!document.body.classList.contains("estudio")) await rotular();
+
 const giro = new THREE.Group();
 const rebote = new THREE.Group();
 torito.position.set(0, 0, 0);
@@ -42,6 +65,16 @@ const suelo = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMa
 suelo.rotation.x = -Math.PI / 2;
 suelo.receiveShadow = true;
 scene.add(suelo);
+
+// aro dorado en el suelo
+const oro = new THREE.MeshBasicMaterial({ color: 0xffe27a, transparent: true, opacity: 0.95, toneMapped: false });
+const halo = new THREE.MeshBasicMaterial({ color: 0xffc400, transparent: true, opacity: 0.28, depthWrite: false, toneMapped: false });
+for (const [dentro, fuera, mat, y] of [[2.55, 2.62, oro, 0.02], [2.38, 2.8, halo, 0.012], [2.95, 2.97, oro, 0.018]]) {
+  const aro = new THREE.Mesh(new THREE.RingGeometry(dentro, fuera, 96), mat);
+  aro.rotation.x = -Math.PI / 2;
+  aro.position.y = y;
+  scene.add(aro);
+}
 
 const BASE = -0.82;
 let girado = BASE, destino = BASE, arrastrando = false, xPrevio = 0, recorrido = 0, bocina = -9, visible = true, inicio = 0;
@@ -53,9 +86,14 @@ function medir() {
   camera.aspect = w / h;
   // aleja la cámara hasta que el torito quepa a lo ancho y a lo alto
   const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const d = Math.max(2.55 / (t * camera.aspect), 2.35 / t);
-  camera.position.set(0, 1.75 + d * 0.2, d);
-  camera.lookAt(0, 1.65, 0);
+  // en pantallas anchas el celular ocupa la derecha: el torito se corre a la izquierda
+  const lado = innerWidth >= 980 && !document.body.matches(".preguntando, .estudio") ? 0.13 : 0;
+  const d = Math.max(2.65 / (t * camera.aspect * (1 - lado * 2)), (lado ? 2.9 : 2.35) / t);
+  if (lado) camera.setViewOffset(w, h, w * lado, 0, w, h);
+  else camera.clearViewOffset();
+  const mira = lado ? 2.15 : 1.65;
+  camera.position.set(0, mira + 0.1 + d * 0.2, d);
+  camera.lookAt(0, mira, 0);
   camera.updateProjectionMatrix();
 }
 
