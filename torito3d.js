@@ -1,6 +1,7 @@
 // Torito 3D de diseño propio, modelado en Blender (../modelo/torito.py -> torito.glb).
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { DecalGeometry } from "three/addons/geometries/DecalGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
@@ -26,7 +27,10 @@ scene.add(sol);
 
 const torito = new THREE.Group();
 const ruedas = [];
-const gltf = await new GLTFLoader().loadAsync(new URL("./torito.glb", import.meta.url).href);
+const cargador = new GLTFLoader();
+const draco = new DRACOLoader().setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
+cargador.setDRACOLoader(draco);
+const gltf = await cargador.loadAsync(new URL("./torito.glb", import.meta.url).href);
 gltf.scene.scale.setScalar(1.75);
 gltf.scene.traverse(o => {
   if (o.isMesh) o.castShadow = o.receiveShadow = true;
@@ -41,16 +45,16 @@ async function rotular() {
   const c = lienzo.getContext("2d");
   c.font = 'italic 112px "Lilita One", sans-serif';
   c.textAlign = "center"; c.textBaseline = "middle";
-  c.fillStyle = "#fff"; c.fillText("Torito", 244, 100);
-  c.fillStyle = "#ffd100"; c.fillText("Seguro", 534, 100);
+  c.fillStyle = "#14203a"; c.fillText("Torito", 244, 100);
+  c.fillStyle = "#c4141f"; c.fillText("Seguro", 534, 100);
   const mapa = new THREE.CanvasTexture(lienzo);
   mapa.colorSpace = THREE.SRGBColorSpace;
   gltf.scene.updateMatrixWorld(true);
-  const centro = new THREE.Vector3(0.37, 0.62, 0).multiplyScalar(1.75);
+  const centro = new THREE.Vector3(0.02, 0.66, 0).multiplyScalar(1.75);
   const [toque] = new THREE.Raycaster(centro.clone().setZ(6), new THREE.Vector3(0, 0, -1)).intersectObject(gltf.scene, true);
   if (!toque) return;
   const calco = new THREE.Mesh(
-    new DecalGeometry(toque.object, toque.point, new THREE.Euler(), new THREE.Vector3(1.2, 0.3, 0.3)),
+    new DecalGeometry(toque.object, toque.point, new THREE.Euler(), new THREE.Vector3(0.86, 0.22, 0.3)),
     new THREE.MeshStandardMaterial({ map: mapa, transparent: true, roughness: 0.35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
   torito.add(calco);
 }
@@ -87,7 +91,7 @@ function medir() {
   // aleja la cámara hasta que el torito quepa a lo ancho y a lo alto
   const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   // en pantallas anchas el celular ocupa la derecha: el torito se corre a la izquierda
-  const lado = innerWidth >= 980 && !document.body.matches(".preguntando, .estudio") ? 0.13 : 0;
+  const lado = innerWidth >= 980 && !document.body.matches(".preguntando, .estudio") ? 0.20 : 0;
   const d = Math.max(2.65 / (t * camera.aspect * (1 - lado * 2)), (lado ? 2.9 : 2.35) / t);
   if (lado) camera.setViewOffset(w, h, w * lado, 0, w, h);
   else camera.clearViewOffset();
