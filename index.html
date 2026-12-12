@@ -46,8 +46,9 @@ a:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
 #escena{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
 #escena:active{cursor:grabbing}
 #escena canvas{display:block;width:100%;height:100%}
-#escena>svg{position:absolute;left:50%;bottom:6%;width:min(70%,340px);transform:translateX(-50%)}
+#escena>svg{visibility:hidden;position:absolute;left:50%;bottom:6%;width:min(70%,340px);transform:translateX(-50%)}
 #escena.lista>svg{display:none}
+#escena.respaldo:not(.lista)>svg{visibility:visible}
 .escudo{position:absolute;left:5%;bottom:6%;width:clamp(58px,17%,118px);filter:drop-shadow(0 8px 12px rgb(60 20 0/.45));pointer-events:none}
 #pip{position:absolute;right:8%;top:8%;font-family:var(--titulo);font-size:1.7rem;color:#fff;text-shadow:0 2px 8px rgb(60 0 0/.7);opacity:0;pointer-events:none;rotate:-8deg}
 #pip.suena{animation:pip .9s var(--salida)}
@@ -435,7 +436,8 @@ if(new URLSearchParams(location.search).has("estudio")) document.body.classList.
 inicio();
 </script>
 <script src="interesados.js?v=3" defer></script>
+<script>/* el dibujo de respaldo solo aparece si el 3D no carga en 6 s o falla */setTimeout(()=>{const e=document.getElementById("escena");if(e&&!e.classList.contains("lista"))e.classList.add("respaldo")},6000);addEventListener("error",ev=>{if(/torito3d|three/.test(String(ev.filename||ev.message))){const e=document.getElementById("escena");if(e)e.classList.add("respaldo")}});addEventListener("unhandledrejection",()=>{const e=document.getElementById("escena");if(e&&!e.classList.contains("lista"))e.classList.add("respaldo")})</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="torito3d.js?v=10"></script>
+<script type="module" src="torito3d.js?v=11"></script>
 </body>
 </html>

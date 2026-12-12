@@ -44,9 +44,10 @@ async function rotular() {
   const lienzo = Object.assign(document.createElement("canvas"), { width: 768, height: 192 });
   const c = lienzo.getContext("2d");
   c.font = 'italic 112px "Lilita One", sans-serif';
-  c.textAlign = "center"; c.textBaseline = "middle";
-  c.fillStyle = "#14203a"; c.fillText("Torito", 244, 100);
-  c.fillStyle = "#c4141f"; c.fillText("Seguro", 534, 100);
+  c.textAlign = "left"; c.textBaseline = "middle";
+  const wa = c.measureText("Tor").width, wb = c.measureText("iro").width, x0 = 384 - (wa + wb) / 2;
+  c.fillStyle = "#14203a"; c.fillText("Tor", x0, 100);
+  c.fillStyle = "#b01019"; c.fillText("iro", x0 + wa, 100);
   const mapa = new THREE.CanvasTexture(lienzo);
   mapa.colorSpace = THREE.SRGBColorSpace;
   gltf.scene.updateMatrixWorld(true);
