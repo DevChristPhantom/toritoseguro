@@ -100,3 +100,19 @@
     }
   };
 })();
+
+// Contador de visitas anónimo: una visita por sesión y el inicio de la encuesta. No guarda IP ni datos personales.
+(() => {
+  const fuente = (new URLSearchParams(location.search).get("c") || "abierto").slice(0, 30);
+  const pagina = location.pathname.endsWith("conductores.html") ? "conductores" : "pasajeros";
+  const enviar = (evento) => {
+    try {
+      fetch(URL_RECEPTOR, { method: "POST", mode: "no-cors", keepalive: true,
+        body: JSON.stringify({ rol: "visita", evento, pagina, fuente }) });
+    } catch {}
+  };
+  window.toriroEvento = enviar;
+  try {
+    if (!sessionStorage.getItem("visita_contada")) { sessionStorage.setItem("visita_contada", "1"); enviar("visita"); }
+  } catch { enviar("visita"); }
+})();

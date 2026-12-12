@@ -346,7 +346,7 @@ function inicio(){
   avance(0);
   if(URL_RECEPTOR&&leer()) return fin("Ya respondiste esta encuesta","Gracias. Si quieres ayudar más, compártela con alguien que use mototaxi.");
   const check=el("input",{type:"checkbox"});
-  const empezar=el("button",{className:"sig",textContent:"Empezar",disabled:true,onclick:()=>{i=0;t0=Date.now();pregunta()}});
+  const empezar=el("button",{className:"sig",textContent:"Empezar",disabled:true,onclick:()=>{i=0;t0=Date.now();window.toriroEvento&&toriroEvento("inicio");pregunta()}});
   check.onchange=()=>empezar.disabled=!check.checked;
   const miel=el("input",{className:"trampa",tabIndex:-1,autocomplete:"off",name:"web",oninput:e=>trampa=e.target.value});
   miel.setAttribute("aria-hidden","true");
@@ -434,7 +434,7 @@ function fin(titulo,texto){document.body.classList.add("terminado");avance(100);
 if(new URLSearchParams(location.search).has("estudio")) document.body.classList.add("estudio");
 inicio();
 </script>
-<script src="interesados.js?v=2" defer></script>
+<script src="interesados.js?v=3" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="torito3d.js?v=10"></script>
 </body>

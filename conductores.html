@@ -268,7 +268,7 @@ function inicio(){
   avance(0);
   if(URL_RECEPTOR&&leer()) return fin("Ya respondiste esta encuesta","Gracias. Si quieres ayudar más, compártela con otro conductor.");
   const check=el("input",{type:"checkbox"});
-  const empezar=el("button",{className:"sig",textContent:"Empezar",disabled:true,onclick:()=>{i=0;t0=Date.now();pregunta()}});
+  const empezar=el("button",{className:"sig",textContent:"Empezar",disabled:true,onclick:()=>{i=0;t0=Date.now();window.toriroEvento&&toriroEvento("inicio");pregunta()}});
   check.onchange=()=>empezar.disabled=!check.checked;
   const miel=el("input",{className:"trampa",tabIndex:-1,autocomplete:"off",name:"web",oninput:e=>trampa=e.target.value});
   miel.setAttribute("aria-hidden","true");
@@ -352,6 +352,6 @@ async function enviar(boton){
 function fin(titulo,texto){document.body.classList.add("terminado");avance(100);pantalla(el("h1",{textContent:titulo}),parrafo(texto))}
 inicio();
 </script>
-<script src="interesados.js?v=2" defer></script>
+<script src="interesados.js?v=3" defer></script>
 </body>
 </html>
