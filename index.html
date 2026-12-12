@@ -303,6 +303,7 @@ const P=[
  {id:"como_pide",s:C,t:"¿Cómo consigues normalmente un torito?",o:["Lo paro en la calle","Voy a un paradero","Llamo o escribo a un conductor conocido","Otra forma"]},
  {id:"espera",s:C,t:"¿Cuánto esperas, normalmente, hasta conseguir uno?",o:["Menos de 5 minutos","De 5 a 10 minutos","Más de 10 minutos","Depende mucho de la hora"]},
  {id:"regatea",s:C,t:"¿Regateas el precio antes de subir?",o:["Siempre","A veces","Nunca"]},
+ {id:"control",s:C,t:"Para comprobar que lees con atención, marca «Casi nunca» en esta pregunta.",o:["Siempre","A veces","Casi nunca","Nunca"]},
  {id:"cobro_justo",s:C,t:"¿Sabes cuánto debería costar tu trayecto?",o:["Sí, casi siempre","Más o menos","No, depende de lo que me digan"]},
  {id:"escanearia",s:C,t:"¿Usarías una app para pedir un torito y ofrecer tu precio?",ayuda:IDEA,escala:["Nunca","Seguro"]},
  {id:"app_barrera",s:C,t:"¿Qué te frenaría de usarla?",ayuda:"Puedes marcar varios.",varias:true,sola:"Nada",otro:true,o:["No tengo datos o saldo","No confío en las apps","Prefiero hablar con el conductor","Me incomoda que registren mi viaje","Nada"]},
@@ -317,7 +318,10 @@ const P=[
 
 const app=document.getElementById("app"), barra=document.querySelector(".pista"), mini=barra.querySelector("b"), R={};
 const YA="encuesta_mototaxi_enviada";
-let i=-1, trampa="";
+const QS=new URLSearchParams(location.search);
+const VERSION="v2-2026-12", CONTACTO="atamarichristiandev@gmail.com";   // CONTACTO: correo del estudio (vacío = no se muestra)
+let i=-1, trampa="", t0=0;
+R.fuente=(QS.get("c")||"abierto").slice(0,30);R.codigo=(QS.get("k")||"").slice(0,12);R.version=VERSION;
 const leer=()=>{try{return localStorage.getItem(YA)}catch{return null}};
 const el=(tag,attrs={},...hijos)=>{const e=document.createElement(tag);Object.assign(e,attrs);e.append(...hijos);return e};
 const visibles=()=>P.filter(p=>!p.si||p.si(R));
@@ -331,14 +335,14 @@ function inicio(){
   avance(0);
   if(URL_RECEPTOR&&leer()) return fin("Ya respondiste esta encuesta","Gracias. Si quieres ayudar más, compártela con alguien que use mototaxi.");
   const check=el("input",{type:"checkbox"});
-  const empezar=el("button",{className:"sig",textContent:"Empezar",disabled:true,onclick:()=>{i=0;pregunta()}});
+  const empezar=el("button",{className:"sig",textContent:"Empezar",disabled:true,onclick:()=>{i=0;t0=Date.now();pregunta()}});
   check.onchange=()=>empezar.disabled=!check.checked;
   const miel=el("input",{className:"trampa",tabIndex:-1,autocomplete:"off",name:"web",oninput:e=>trampa=e.target.value});
   miel.setAttribute("aria-hidden","true");
   pantalla(
     el("h2",{className:"titular",textContent:"Cuéntanos cómo viajas en torito"}),
     el("p",{className:"entrada",textContent:"Cómo pides, cuánto pagas y qué haces si olvidas algo. Son 5 minutos y es anónima."}),
-    el("p",{className:"letra",textContent:"Soy @DevChristPhantom en GitHub, egresado de Ingeniería de Software y Sistemas, y estoy creando ToritoSeguro. Tus respuestas sirven para un estudio sobre la seguridad, el precio y las cosas olvidadas en este transporte, y para diseñar el proyecto. No pido nombre, DNI ni teléfono. Participar es voluntario, puedes salir cuando quieras y los resultados se publican solo en conjunto."}),
+    el("p",{className:"letra",textContent:"Soy @DevChristPhantom en GitHub, egresado de Ingeniería de Software y Sistemas, y estoy creando ToritoSeguro. Tus respuestas sirven para un estudio sobre la seguridad, el precio y las cosas olvidadas en este transporte, y para diseñar el proyecto. No pido nombre, DNI ni teléfono. Participar es voluntario, puedes salir cuando quieras y los resultados se publican solo en conjunto."+(CONTACTO?" Dudas o reclamos: "+CONTACTO+".":"")}),
     el("label",{className:"op"},check,"Tengo 18 años o más, usé mototaxi en Juliaca en los últimos 3 meses y acepto participar."),
     miel,
     el("div",{className:"botones"},empezar));
@@ -399,19 +403,20 @@ async function enviar(boton){
   // descarta respuestas de preguntas que ya no aplican
   if(R.olvido_frec==="No"){delete R.olvido_que;delete R.olvido_que_otro;delete R.sabia_ubicar}
   if(!URL_RECEPTOR) return fin("Modo de prueba","La encuesta funciona, pero todavía no está conectada: no se guardó ninguna respuesta.");
+  R.segundos=String(Math.round((Date.now()-t0)/1000));
   boton.disabled=true;boton.textContent="Enviando…";
   app.querySelector(".error")?.remove();
   try{
     if(!trampa){
       const res=await fetch(URL_RECEPTOR,{method:"POST",body:JSON.stringify(R)});
       const j=await res.json();
-      if(!j.ok) throw new Error(j.error);
+      if(!j.ok){const e=new Error(j.error);e.codigo=j.error==="codigo";throw e}
       try{localStorage.setItem(YA,"1")}catch{}
     }
     fin("¡Gracias por responder!","Tu respuesta ayuda a diseñar una forma más segura y más justa de viajar en Juliaca. Comparte la encuesta con quien use mototaxi.");
-  }catch{
+  }catch(e){
     boton.disabled=false;boton.textContent="Reintentar";
-    app.append(el("div",{className:"error",role:"alert",textContent:"No se pudo enviar. Revisa tu internet y vuelve a intentar."}));
+    app.append(el("div",{className:"error",role:"alert",textContent:e&&e.codigo?"Este código ya se usó o no es válido. Pide uno nuevo a quien te dio el enlace.":"No se pudo enviar. Revisa tu internet y vuelve a intentar."}));
   }
 }
 function fin(titulo,texto){avance(100);pantalla(el("h1",{textContent:titulo}),parrafo(texto))}
