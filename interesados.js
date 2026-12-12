@@ -36,11 +36,11 @@
     <div class="int-panel" id="int-panel" role="dialog" aria-label="Registro de interesados" hidden>
       <button class="int-cerrar" type="button" aria-label="Cerrar">×</button>
       <h2>¿Quieres saber más?</h2>
-      <p>Te avisamos cuando ToritoSeguro esté listo. Es opcional y no está unido a tus respuestas de la encuesta.</p>
+      <p>Te avisamos cuando Toriro esté listo. Es opcional y no está unido a tus respuestas de la encuesta.</p>
       <form novalidate>
         <input type="email" name="correo" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" maxlength="120" aria-label="Tu correo">
         <input class="int-trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="int-acepto"><input type="checkbox" name="acepto">Acepto que me escriban sobre ToritoSeguro. Puedo pedir que borren mi correo${CONTACTO ? " escribiendo a " + CONTACTO : " cuando quiera"}.</label>
+        <label class="int-acepto"><input type="checkbox" name="acepto">Acepto que me escriban sobre Toriro. Puedo pedir que borren mi correo${CONTACTO ? " escribiendo a " + CONTACTO : " cuando quiera"}.</label>
         <button class="int-enviar" type="submit" disabled>Registrarme</button>
         <div class="int-msg" role="status" aria-live="polite"></div>
       </form>

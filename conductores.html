@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ToritoSeguro · Encuesta para conductores de torito</title>
+<title>Toriro · Encuesta para conductores de torito</title>
 <meta name="description" content="Encuesta anónima de 5 minutos para conductores de mototaxi en Juliaca: precio, pasajeros y objetos olvidados.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="ToritoSeguro: encuesta para conductores">
+<meta property="og:title" content="Toriro: encuesta para conductores">
 <meta property="og:description" content="Encuesta anónima de 5 minutos para conductores de mototaxi en Juliaca.">
 <meta property="og:image" content="https://devchristphantom.github.io/toritoseguro/og.jpg">
 <meta name="theme-color" content="#ffffff">
@@ -208,7 +208,7 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
     <g fill="#1d2433"><circle cx="30" cy="64" r="14"/><circle cx="100" cy="66" r="11"/></g>
     <g fill="#e9dfc9"><circle cx="30" cy="64" r="5"/><circle cx="100" cy="66" r="4"/></g></symbol></svg>
 <nav class="barra" aria-label="Principal">
-<a class="marca" href="./"><i><svg viewBox="0 0 126 82" aria-hidden="true"><use href="#mini"/></svg></i><div>Torito<span>Seguro</span></div></a>
+<a class="marca" href="./"><i><svg viewBox="0 0 126 82" aria-hidden="true"><use href="#mini"/></svg></i><div>Tor<span>iro</span></div></a>
 <a class="opinar" href="#encuesta">Responder</a>
 </nav>
 <header class="cabecera"><div>
@@ -217,7 +217,7 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
 </div></header>
 <div class="pista" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin="0" aria-valuemax="100"><i></i><b><svg viewBox="0 0 126 82" aria-hidden="true"><use href="#mini"/></svg></b></div>
 <main id="encuesta"><div class="caja" id="app"></div></main>
-<footer>ToritoSeguro · Proyecto independiente de @DevChristPhantom · No es de la municipalidad · <a href="./">Encuesta para pasajeros</a></footer>
+<footer>Toriro · Proyecto independiente de @DevChristPhantom · No es de la municipalidad · <a href="./">Encuesta para pasajeros</a></footer>
 <script>
 const URL_RECEPTOR = "https://script.google.com/macros/s/AKfycbzojmDIDf1Y826NT0XYB6Vnt4lhciJ8lpFGYEfBGpNQXHQd0SZXwj7ykTUJojIAz-ngQg/exec";
 
@@ -274,7 +274,7 @@ function inicio(){
   miel.setAttribute("aria-hidden","true");
   pantalla(
     el("h2",{className:"titular",textContent:"Cuéntanos cómo trabajas en torito"}),
-    el("p",{className:"letra",textContent:"Soy @DevChristPhantom en GitHub, egresado de Ingeniería de Software y Sistemas, y estoy creando ToritoSeguro. Tus respuestas sirven para un estudio sobre el trabajo de los conductores, el precio y los objetos olvidados, y para diseñar el proyecto. No pido nombre, DNI, placa ni teléfono. Participar es voluntario, puedes salir cuando quieras y los resultados se publican solo en conjunto. No es una encuesta de la municipalidad ni de ninguna autoridad."+(CONTACTO?" Dudas o reclamos: "+CONTACTO+".":"")}),
+    el("p",{className:"letra",textContent:"Soy @DevChristPhantom en GitHub, egresado de Ingeniería de Software y Sistemas, y estoy creando Toriro. Tus respuestas sirven para un estudio sobre el trabajo de los conductores, el precio y los objetos olvidados, y para diseñar el proyecto. No pido nombre, DNI, placa ni teléfono. Participar es voluntario, puedes salir cuando quieras y los resultados se publican solo en conjunto. No es una encuesta de la municipalidad ni de ninguna autoridad."+(CONTACTO?" Dudas o reclamos: "+CONTACTO+".":"")}),
     el("label",{className:"op"},check,"Tengo 18 años o más, manejo mototaxi en Juliaca y acepto participar."),
     miel,
     el("div",{className:"botones"},empezar));
@@ -352,6 +352,6 @@ async function enviar(boton){
 function fin(titulo,texto){document.body.classList.add("terminado");avance(100);pantalla(el("h1",{textContent:titulo}),parrafo(texto))}
 inicio();
 </script>
-<script src="interesados.js?v=1" defer></script>
+<script src="interesados.js?v=2" defer></script>
 </body>
 </html>

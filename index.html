@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ToritoSeguro · Pide tu torito y no pierdas tus cosas</title>
+<title>Toriro · Pide tu torito y no pierdas tus cosas</title>
 <meta name="description" content="Encuesta anónima de 5 minutos sobre pedir mototaxi, el precio y las cosas olvidadas en Juliaca.">
-<meta property="og:title" content="ToritoSeguro: pide tu torito y no pierdas tus cosas">
+<meta property="og:title" content="Toriro: pide tu torito y no pierdas tus cosas">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://devchristphantom.github.io/toritoseguro/">
@@ -203,7 +203,7 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
     <g fill="#1d2433"><circle cx="30" cy="64" r="14"/><circle cx="100" cy="66" r="11"/></g>
     <g fill="#e9dfc9"><circle cx="30" cy="64" r="5"/><circle cx="100" cy="66" r="4"/></g></symbol></svg>
 <nav class="barra" aria-label="Principal">
-<a class="marca" href="#"><i><svg viewBox="0 0 126 82" aria-hidden="true"><use href="#mini"/></svg></i><div>Torito<span>Seguro</span></div></a>
+<a class="marca" href="#"><i><svg viewBox="0 0 126 82" aria-hidden="true"><use href="#mini"/></svg></i><div>Tor<span>iro</span></div></a>
 <div class="menu"><a href="#como">¿Cómo funciona?</a><a href="#diferente">Lo diferente</a><a href="#conductores">Conductores</a><a href="#nosotros">Nosotros</a></div>
 <a class="opinar" href="#encuesta">Dar mi opinión</a>
 </nav>
@@ -224,7 +224,7 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
 <span id="pip" aria-hidden="true">¡pip pip!</span>
 </div>
 <div class="texto">
-<p>ToritoSeguro es un proyecto que nace en Juliaca: una app para pedir mototaxi, ofrecer tu precio y, si olvidas algo, ubicar al conductor. La estamos diseñando con quienes viajan.</p>
+<p>Toriro es un proyecto que nace en Juliaca: una app para pedir mototaxi, ofrecer tu precio y, si olvidas algo, ubicar al conductor. La estamos diseñando con quienes viajan.</p>
 <div class="acciones">
 <a class="principal" href="#encuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h1"/></svg>Dar mi opinión (5 min)</a>
 <a class="segundo" href="#como"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM10 8.5l6 3.5-6 3.5Z"/></svg>Ver cómo funciona</a>
@@ -237,7 +237,7 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
 </div>
 <figure class="tel">
 <div class="aparato"><div class="pantalla">
-<div class="marca"><div>Torito<span>Seguro</span></div></div>
+<div class="marca"><div>Tor<span>iro</span></div></div>
 <div class="ficha viaje">
 <p class="ruta"><span>Plaza</span><i aria-hidden="true"></i><span>Terminal</span></p>
 <p class="rotulo">Tu oferta</p>
@@ -282,10 +282,10 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
 </div></section>
 <section class="bloque nosotros" id="nosotros"><div>
 <h2>Quién está detrás</h2>
-<p>Soy <a href="https://github.com/DevChristPhantom" target="_blank" rel="noopener">@DevChristPhantom</a> en GitHub, egresado de Ingeniería de Software y Sistemas. ToritoSeguro es un proyecto independiente que nace en Juliaca.</p>
+<p>Soy <a href="https://github.com/DevChristPhantom" target="_blank" rel="noopener">@DevChristPhantom</a> en GitHub, egresado de Ingeniería de Software y Sistemas. Toriro es un proyecto independiente que nace en Juliaca.</p>
 <p>En junio de 2026 un operativo retuvo 29 mototaxis en la ciudad y detectó códigos adulterados, según <a href="https://pachamamaradio.org/operativo-retiene-29-mototaxis-ilegales-con-lunas-polarizadas-y-codigos-clonados-en-juliaca/" target="_blank" rel="noopener">Pachamama Radio</a>.</p>
 </div></section>
-<footer>ToritoSeguro · Proyecto independiente de @DevChristPhantom · No es de la municipalidad</footer>
+<footer>Toriro · Proyecto independiente de @DevChristPhantom · No es de la municipalidad</footer>
 
 <script>
 // Pega aquí la URL de tu Apps Script (termina en /exec). Vacío = modo de prueba, no guarda nada.
@@ -345,7 +345,7 @@ function inicio(){
   pantalla(
     el("h2",{className:"titular",textContent:"Cuéntanos cómo viajas en torito"}),
     el("p",{className:"entrada",textContent:"Cómo pides, cuánto pagas y qué haces si olvidas algo. Son 5 minutos y es anónima."}),
-    el("p",{className:"letra",textContent:"Soy @DevChristPhantom en GitHub, egresado de Ingeniería de Software y Sistemas, y estoy creando ToritoSeguro. Tus respuestas sirven para un estudio sobre la seguridad, el precio y las cosas olvidadas en este transporte, y para diseñar el proyecto. No pido nombre, DNI ni teléfono. Participar es voluntario, puedes salir cuando quieras y los resultados se publican solo en conjunto."+(CONTACTO?" Dudas o reclamos: "+CONTACTO+".":"")}),
+    el("p",{className:"letra",textContent:"Soy @DevChristPhantom en GitHub, egresado de Ingeniería de Software y Sistemas, y estoy creando Toriro. Tus respuestas sirven para un estudio sobre la seguridad, el precio y las cosas olvidadas en este transporte, y para diseñar el proyecto. No pido nombre, DNI ni teléfono. Participar es voluntario, puedes salir cuando quieras y los resultados se publican solo en conjunto."+(CONTACTO?" Dudas o reclamos: "+CONTACTO+".":"")}),
     el("label",{className:"op"},check,"Tengo 18 años o más, usé mototaxi en Juliaca en los últimos 3 meses y acepto participar."),
     miel,
     el("div",{className:"botones"},empezar));
@@ -426,7 +426,7 @@ function fin(titulo,texto){document.body.classList.add("terminado");avance(100);
 if(new URLSearchParams(location.search).has("estudio")) document.body.classList.add("estudio");
 inicio();
 </script>
-<script src="interesados.js?v=1" defer></script>
+<script src="interesados.js?v=2" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="torito3d.js?v=10"></script>
 </body>
