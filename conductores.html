@@ -198,7 +198,7 @@ footer{background:var(--blanco);text-align:center;font-size:.8rem;color:#6d5f4c;
 .preguntando .pista{display:block}
 </style>
 </head>
-<body>
+<body data-perfil="conductor">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mini" viewBox="0 0 126 82">
     <path d="M8 62V18Q10 6 24 5h52q14 1 22 20l16 22q4 7 4 15Z" fill="#0f62a8"/>
     <path d="M10 12Q18 0 32 0h42q10 0 16 9Z" fill="#1d2433"/>
@@ -252,6 +252,7 @@ const app=document.getElementById("app"), barra=document.querySelector(".pista")
 const YA="encuesta_conductor_enviada";
 const QS=new URLSearchParams(location.search);
 const VERSION="c1-2026-12", CONTACTO="atamarichristiandev@gmail.com";
+window.CONTACTO_ESTUDIO=CONTACTO;
 let i=-1, trampa="", t0=0;
 R.fuente=(QS.get("c")||"abierto").slice(0,30);R.codigo=(QS.get("k")||"").slice(0,12);R.version=VERSION;
 const leer=()=>{try{return localStorage.getItem(YA)}catch{return null}};
@@ -348,8 +349,9 @@ async function enviar(boton){
     app.append(el("div",{className:"error",role:"alert",textContent:e&&e.codigo?"Este código ya se usó o no es válido. Pide uno nuevo a quien te dio el enlace.":"No se pudo enviar. Revisa tu internet y vuelve a intentar."}));
   }
 }
-function fin(titulo,texto){avance(100);pantalla(el("h1",{textContent:titulo}),parrafo(texto))}
+function fin(titulo,texto){document.body.classList.add("terminado");avance(100);pantalla(el("h1",{textContent:titulo}),parrafo(texto))}
 inicio();
 </script>
+<script src="interesados.js?v=1" defer></script>
 </body>
 </html>
